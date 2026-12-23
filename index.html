@@ -14,15 +14,26 @@
 <main id="menu" class="screen menu">
   <div class="logo" aria-hidden="true"><span class="logo-pawn"></span><span class="logo-wall"></span><span class="logo-pawn dark"></span></div>
   <h1>Wallway</h1>
-  <p class="tagline">Race to the far side. Wall your friend in on the way.</p>
+  <p class="tagline">Race to the far side. Grab power-ups. Wall your opponent in.</p>
 
   <div class="menu-card">
-    <button id="createBtn" class="btn primary">Create a room</button>
-    <div class="or"><span>or join one</span></div>
-    <form id="joinForm" class="join">
-      <input id="joinInput" inputmode="latin" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="5" placeholder="ROOM CODE" aria-label="Room code">
-      <button class="btn" type="submit">Join</button>
-    </form>
+    <label class="field">
+      <span>Your name</span>
+      <input id="nameInput" maxlength="14" autocomplete="nickname" spellcheck="false" placeholder="What should we call you?">
+    </label>
+    <div id="lobbyActions" class="stack">
+      <button id="createBtn" class="btn primary">Create a room</button>
+      <div class="or"><span>or join one</span></div>
+      <form id="joinForm" class="join">
+        <input id="joinInput" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="5" placeholder="ROOM CODE" aria-label="Room code">
+        <button class="btn" type="submit">Join</button>
+      </form>
+    </div>
+    <div id="inviteActions" class="stack" hidden>
+      <p class="invite">You've been invited to room <b id="inviteCode"></b></p>
+      <button id="inviteJoin" class="btn primary">Join the game</button>
+      <button id="inviteCancel" class="link">Start my own room instead</button>
+    </div>
     <p id="menuError" class="menu-error" role="alert"></p>
   </div>
 
@@ -46,9 +57,11 @@
 
   <section id="panelTop" class="panel"></section>
 
-  <div class="board-frame">
+  <div id="frame" class="board-frame">
     <div id="board" class="board" role="application" aria-label="Game board"></div>
+    <div id="toast" class="toast" aria-live="polite"></div>
     <div id="overlay" class="overlay" hidden>
+      <div id="confetti" class="confetti" aria-hidden="true"></div>
       <div class="overlay-card">
         <h2 id="overlayTitle"></h2>
         <p id="overlayScore"></p>
@@ -59,6 +72,7 @@
 
   <section id="panelBottom" class="panel"></section>
   <p id="status" class="status" aria-live="polite"></p>
+  <button id="legend" class="legend" aria-label="Power-ups: open the rules"></button>
 </main>
 
 <dialog id="rules" class="rules">
@@ -71,6 +85,9 @@
     <li><b>Walls.</b> A wall is two squares long and sits in the gaps between squares. Walls can't overlap or cross, and once placed they stay.</li>
     <li><b>No sealing off.</b> You can make the route longer, but both players must always have some way to reach their goal row.</li>
   </ul>
+  <h3>Power-ups</h3>
+  <p class="rules-tip">Glowing squares hold power-ups. Move your pawn onto one to grab it. New ones keep appearing in the middle of the board.</p>
+  <ul id="powerRules"></ul>
   <p class="rules-tip">Click a highlighted square to move. Hover a gap between squares and click to place a wall. On a phone, tap a gap to preview a wall, then tap it again to place it.</p>
   <form method="dialog"><button class="btn primary">Got it</button></form>
 </dialog>
